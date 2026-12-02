@@ -17,6 +17,52 @@ class Program
 {
     static void Main(string[] args)
     {
-        
+        string[] itemNames = {"Sword", "Bread", "Health Potion", "Shield"};
+        int[] itemQuantities = {1, 11, 6, 2};
+        int[] itemValues = {25, 7, 15, 20};
+        for (int i = 0; i < itemNames.Length; i++)
+        {
+            if (itemQuantities[i] > 1)
+            {
+                Console.Write($"{itemQuantities[i]} {itemNames[i]}s, ");
+            }
+            else
+            {
+                Console.Write($"{itemQuantities[i]} {itemNames[i]}, ");
+            }
+        }
+        Console.WriteLine(" ");
+
+
+
+        int allItems = 0;
+        for (int i = 0;i < itemQuantities.Length; i++)
+        {
+            allItems += itemQuantities[i];
+        }
+        Console.WriteLine($"You have [{allItems}] items.");
+        Console.WriteLine(" ");
+
+
+
+        int inventoryValue = 0;
+        for (int i = 0; i < itemValues.Length; i++)
+        {
+            inventoryValue += itemQuantities[i] * itemValues[i];
+        }
+        Console.WriteLine($"Your whole inventory could sell for [${inventoryValue}]");
+        Console.WriteLine(" ");
+
+
+
+        int bestItemValue = 0;
+        for (int i = 0; i < itemQuantities.Length; i++)
+        {
+            if ((itemValues[i] > itemValues[bestItemValue]))
+            {
+                bestItemValue = i;
+            }
+        }
+        Console.WriteLine($"Your most valuable item is [{itemNames[bestItemValue]}], with a value of [${itemValues[bestItemValue]}]");
     }
 }
